@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Meher turns 22</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A pastel pink and black birthday page with a midnight countdown, a login with a heart lock, a flower burst, a photo scrapbook, a cake, tappable stars with notes and a letter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:ital,wght@1,500&family=Quicksand:wght@500;700&display=swap">
+<style>
+/* layout: one screen per step, then a single scrolling column */
+:root{color-scheme:dark;--ink:#140d11;--card:#24161e;--pink:#ffc2d6;--hot:#ff8fb4;--cream:#fff3f7;--mute:#c9a5b4}
+body{background:var(--ink) radial-gradient(circle at 50% 0,#3a1b2a,transparent 60%);color:var(--cream);font:500 16px/1.55 Quicksand,system-ui,sans-serif;text-align:center}
+main{max-width:520px;margin:auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font:400 2.7rem/1.15 Parisienne,cursive;color:var(--pink);margin:0 0 10px;text-wrap:balance}
+h2{font-size:2.2rem;margin-top:64px}
+p{margin:8px 0;color:var(--mute)}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+button,input{font:700 1rem Quicksand,system-ui,sans-serif}
+button{cursor:pointer;border:0;border-radius:99px;background:var(--pink);color:var(--ink);padding:12px 26px}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+input{width:min(260px,100%);border:2px solid var(--hot);border-radius:99px;background:var(--card);color:var(--cream);padding:12px;text-align:center}
+.big{font-size:5rem;line-height:1}
+#clock{font:italic 500 3.4rem 'Playfair Display',serif;color:var(--pink);font-variant-numeric:tabular-nums}
+.err{color:var(--hot);min-height:1.5em}
+#lock{width:190px;max-width:100%;position:relative}
+#lock svg{display:block;width:100%}
+#dots{font-size:1.7rem;letter-spacing:6px;color:var(--pink)}
+#pad{display:grid;grid-template-columns:repeat(3,68px);gap:10px}
+#pad button{height:56px;padding:0;background:var(--card);color:var(--pink);border:2px solid var(--hot);font-size:1.3rem}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.paren{font-size:.95rem}
+.pol{background:var(--cream);color:var(--ink);padding:10px 10px 6px;border-radius:4px;margin:28px auto;width:min(340px,92%);transform:rotate(-2.5deg);box-shadow:0 12px 30px #0008}
+.pol:nth-child(even){transform:rotate(2.5deg)}
+.pol img{display:block;width:100%;height:auto}
+.pol figcaption{font:400 1.45rem/1.3 Parisienne,cursive;padding:8px 2px}
+#candles{display:flex;justify-content:center;gap:6px;margin-bottom:-12px}
+#candles button{background:none;padding:0 6px;font-size:2rem;color:var(--cream)}
+.cake{font-size:7rem;line-height:1.1}
+#sky{display:block;width:100%}
+.s{cursor:pointer;fill:var(--mute)}.s.on{fill:var(--hot)}
+#line{fill:none;stroke:var(--hot);stroke-width:1.5;stroke-dasharray:1100;stroke-dashoffset:1100;transition:stroke-dashoffset 2.5s}
+#line.draw{stroke-dashoffset:0}
+#note{font:italic 500 1.2rem/1.5 'Playfair Display',serif;color:var(--cream);min-height:6em}
+#letter{background:var(--pink);color:var(--ink);border-radius:18px;padding:24px 20px;font:italic 500 1.1rem/1.7 'Playfair Display',serif}
+#letter p{color:var(--ink)}
+.duck{background:none;padding:4px;font-size:1.6rem;display:block;margin:8px 0}
+.fx{position:fixed;pointer-events:none;z-index:9;left:0;top:0}
+.float{position:fixed;bottom:-30px;pointer-events:none;color:var(--hot);opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}}
+</style>
+<main>
+<section class="step" id="wait">
+  <div class="big">🎀</div><h1>Something for you, at midnight</h1>
+  <p>No peeking, birthday girl.</p><div id="clock"></div>
+</section>
+<section class="step" id="user" hidden>
+  <div class="big">💌</div><h1>Members only</h1><p>Membership: exactly one person.</p>
+  <form id="uf"><input id="name" aria-label="Username" placeholder="username" autocomplete="off" autocapitalize="none" autocorrect="off"><p class="err" id="uerr"></p><button>Next ♡</button></form>
+</section>
+<section class="step" id="pass" hidden>
+  <div id="lock"><svg viewBox="0 0 200 215" aria-hidden="true"><path d="M60 80V55a40 40 0 0 1 80 0v25" fill="none" stroke="#fff3f7" stroke-width="14"/><path d="M100 205C20 150 5 120 12 90c10-38 65-42 88-8 23-34 78-30 88 8 7 30-8 60-88 115Z" fill="#ff8fb4"/><circle cx="100" cy="128" r="13" fill="#140d11"/><path d="M93 135h14l5 30H88Z" fill="#140d11"/></svg></div>
+  <div id="dots" aria-live="polite">♡♡♡♡♡♡</div><div class="err" id="perr"></div><div id="pad"></div>
+</section>
+<section class="step" id="welcome" hidden><h1 style="font-size:3.6rem">welcome Meher!</h1></section>
+<div id="party" hidden>
+  <section class="step">
+    <div class="big">💐</div><h1 style="font-size:3.4rem">happy 22nd birthday</h1>
+    <p class="paren">(gotta celebrate this way cuz i cant be there irl 😞)</p><p>scroll, my love ↓</p>
+  </section>
+  <button class="duck" aria-label="A hidden duck">🦆</button>
+  <h2>us, so far</h2><div id="pics"></div>
+  <button class="duck" style="margin-left:auto" aria-label="A hidden duck">🦆</button>
+  <h2>make a wish</h2><p>Tap each candle to blow it out.</p>
+  <div id="candles"></div><div class="cake">🎂</div><p id="wish" aria-live="polite"></p>
+  <h2>your night sky</h2><p id="count">Tap the stars. All eight make a surprise.</p>
+  <svg id="sky" viewBox="0 0 320 290"><polygon id="line"/></svg><div id="note" aria-live="polite"></div>
+  <div id="letter" hidden></div>
+  <h2>can't be there, so</h2><button id="hug">send me a hug 🫂</button><p id="hugs" aria-live="polite"></p>
+  <button class="duck" style="margin:40px auto" aria-label="A hidden duck">🦆</button><p id="ducks" aria-live="polite">psst. there are 3 ducks on this page.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const UNLOCK=new Date("2026-12-28T00:00:00-05:00"), CODE="542986";
+const steps=["wait","user","pass","welcome","party"];
+const show=id=>{steps.forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)};
+function burst(chars,n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");e.className="fx";e.textContent=chars[i%chars.length];
+    e.style.fontSize=18+Math.random()*30+"px";document.body.appendChild(e);
+    const x=innerWidth/2,y=innerHeight/2,a=Math.random()*6.28,r=80+Math.random()*Math.max(innerWidth,innerHeight)*.55;
+    if(!e.animate){e.remove();continue}
+    e.animate([{transform:`translate(${x}px,${y}px) scale(0)`},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r}px) scale(1.3) rotate(${a*60}deg)`,opacity:1,offset:.7},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r+120}px)`,opacity:0}],{duration:2200+Math.random()*900,easing:"ease-out"}).onfinish=()=>e.remove();
+  }
+}
+const FL=["🌸","🌷","🌺","🌹","💗","🌼"];
+// countdown
+let timer;
+function tick(){
+  const left=UNLOCK-Date.now();
+  if(left<=0||location.hash==="#preview"){clearInterval(timer);if(!$("wait").hidden)show("user");return}
+  const s=Math.ceil(left/1000);
+  $("clock").textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,"0")).join(":");
+}
+timer=setInterval(tick,1000);tick();addEventListener("hashchange",tick);
+// login
+$("uf").addEventListener("submit",e=>{e.preventDefault();
+  if($("name").value.trim().toLowerCase()==="princess"){$("name").blur();show("pass")}
+  else $("uerr").textContent="Hmm. What would I call you? 👑"});
+let code="";
+const draw=()=>$("dots").textContent="♥".repeat(code.length)+"♡".repeat(6-code.length);
+function press(k){
+  if(code.length>=6&&k!=="⌫")return;
+  code=k==="⌫"?code.slice(0,-1):code+k;$("perr").textContent="";draw();
+  if(code.length<6)return;
+  setTimeout(()=>{
+    if(code===CODE){show("welcome");burst(["✨","💗"],30);setTimeout(()=>{show("party");burst(FL,90)},2200)}
+    else{$("perr").textContent="Not quite, try again ♡";$("lock").classList.add("shake");setTimeout(()=>$("lock").classList.remove("shake"),400);code="";draw()}
+  },250);
+}
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k=>{
+  const b=document.createElement(k?"button":"span");b.textContent=k;
+  if(k){b.type="button";b.onclick=()=>press(k);if(k==="⌫")b.setAttribute("aria-label","Delete")}
+  $("pad").appendChild(b)});
+addEventListener("keydown",e=>{if($("pass").hidden)return;if(/^\d$/.test(e.key))press(e.key);if(e.key==="Backspace")press("⌫")});
+// photos
+[["4fcea3c7","my favorite place for you: right here"],["25016ecb","sharing is caring (allegedly)"],["3aca1d86","date night glow"],["3ac48131","dessert, and also you"],["9b21dd5a","hat check: passed"],["8e4f22fb","me, being a very good pillow"],["c5b860be","my favorite kind of morning"],["e4d79644","we are not morning people"],["3befad80","skincare supervisor on duty"],["cc896eb6","cheek to cheek"],["d614ce26","between classes"],["709a7226","all dressed up"],["5f1a31f0","golden hour us"],["2794f32e","and i'd do it all again"]]
+.forEach(([f,c])=>{const g=document.createElement("figure");g.className="pol";g.innerHTML=`<img src="p/${f}.jpg" alt="Us: ${c}" loading="lazy"><figcaption></figcaption>`;g.lastChild.textContent=c;$("pics").appendChild(g)});
+// cake
+let lit=5;
+for(let i=0;i<5;i++){const b=document.createElement("button");b.textContent="🕯️";b.setAttribute("aria-label","Blow out candle");
+  b.onclick=()=>{b.textContent="💨";b.disabled=true;if(!--lit){$("wish").textContent="Wish made. I hope it comes true, Meher.";burst(["🎉","💖","✨"],50)}};$("candles").appendChild(b)}
+// stars
+const NOTES=["Making jam together and posing with the jar like we were in an ad.", "Our first açaí bowl. A very sweet start.", "Our first salsa class. I'd take every class with you.", "Our first pickleball game. I'm ready for the rematch.", "Our picnic by the water, with the blue blanket and fruit skewers.", "The way you come hug me when you're tired.", "Late-night gas station plans, followed almost immediately by sleep.", "How easily you get startled. I will keep laughing, lovingly."];
+const pts=[[160,85],[220,35],[290,70],[270,160],[160,260],[50,160],[30,70],[100,35]];
+$("line").setAttribute("points",pts.join(" "));let found=0;
+pts.forEach(([x,y],i)=>{const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","s");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Star "+(i+1));
+  g.innerHTML=`<circle cx="${x}" cy="${y}" r="26" fill="transparent"/><text x="${x}" y="${y+11}" text-anchor="middle" font-size="32">★</text>`;
+  const open=()=>{$("note").textContent=NOTES[i];if(g.classList.contains("on"))return;g.classList.add("on");
+    $("count").textContent=++found+" of 8 found";
+    if(found===8){$("count").textContent="You found them all. There's a letter below ♡";$("line").classList.add("draw");$("letter").hidden=false;burst(["💗","🌸"],40)}};
+  g.onclick=open;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};$("sky").appendChild(g)});
+["Meher, my boo basket girl,", "Happy birthday. I wish I could be there at midnight to see your face.", "I love our sparklers, our funny dances, your cute lil songs, and the side quests we never planned. Even an ordinary errand is better with you next to me.", "So here's a little sky until I can hug you for real. Save me some cake.", "love, your OG jit ♡"]
+.forEach(t=>{const p=document.createElement("p");p.textContent=t;$("letter").appendChild(p)});
+let hugs=0;
+$("hug").onclick=()=>{burst(["🫂","💞"],25);$("hugs").textContent=`${++hugs} hug${hugs>1?"s":""} sent. Text me so I know it landed.`};
+let ducks=0;
+document.querySelectorAll(".duck").forEach(d=>d.onclick=()=>{if(d.dataset.f)return;d.dataset.f=1;d.textContent="🐥";
+  $("ducks").textContent=++ducks<3?`quack! ${ducks} of 3 ducks found`:"all 3 ducks found. you win one (1) treat run, on me.";burst(["🦆"],14)});
+for(let i=0;i<10;i++){const h=document.createElement("span");h.className="float";h.textContent="♥";h.style.left=Math.random()*94+"%";h.style.fontSize=10+Math.random()*14+"px";h.style.animationDuration=10+Math.random()*12+"s";h.style.animationDelay=-Math.random()*20+"s";document.body.appendChild(h)}
+</script>
